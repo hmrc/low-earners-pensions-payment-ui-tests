@@ -109,51 +109,51 @@ class MultipleAvailablePaymentJourneySpec extends BaseSpec {
       And("The user click Accept Payments button")
       dashboardPage.clickActionButton()
 
-      And("The user lands on the breakdown page")
-      //breakdownpage.checkJourneyUrl()
-
-      Then("The page heading should show correct amount")
-      //breakdownpage.pageHeadingText shouldBe "You're eligible for a total of £600"
-
-      And("The body text should be correct")
-      //breakdownpage.paragraphBodyText(
-        0
-      ) shouldBe "These payments are due to you because you did not get tax relief on some or all of your net pay pension contributions."
-
-      And("The first row inset text should contain correct contribution details")
-      //breakdownpage.verifyStandardPaymentInsetBlock(
-        0,
-        "6 April 2023 to 5 April 2024",
-        "£1000",
-        "20%",
-        "£200"
-      )
-
-      And("The second row inset text should contain correct contribution details")
-      //breakdownpage.verifyStandardPaymentInsetBlock(
-        1,
-        "6 April 2024 to 5 April 2025",
-        "£1000",
-        "20%",
-        "£200"
-      )
-
-      And("The third row inset text should contain correct contribution details")
-      //breakdownpage.verifyStandardPaymentInsetBlock(
-        2,
-        "6 April 2025 to 5 April 2026",
-        "£1000",
-        "20%",
-        "£200"
-      )
-
-      And("The validation body text should be correct")
-      //breakdownpage.paragraphBodyText(
-        1
-      ) shouldBe "If you think the amounts are wrong, you can call us on 0300 322 9665."
-
-      And("The user click the Continue link")
-      //breakdownpage.continue()
+//      And("The user lands on the breakdown page")
+//      breakdownpage.checkJourneyUrl()
+//
+//      Then("The page heading should show correct amount")
+//      breakdownpage.pageHeadingText shouldBe "You're eligible for a total of £600"
+//
+//      And("The body text should be correct")
+//      breakdownpage.paragraphBodyText(
+//        0
+//      ) shouldBe "These payments are due to you because you did not get tax relief on some or all of your net pay pension contributions."
+//
+//      And("The first row inset text should contain correct contribution details")
+//      breakdownpage.verifyStandardPaymentInsetBlock(
+//        0,
+//        "6 April 2023 to 5 April 2024",
+//        "£1000",
+//        "20%",
+//        "£200"
+//      )
+//
+//      And("The second row inset text should contain correct contribution details")
+//      breakdownpage.verifyStandardPaymentInsetBlock(
+//        1,
+//        "6 April 2024 to 5 April 2025",
+//        "£1000",
+//        "20%",
+//        "£200"
+//      )
+//
+//      And("The third row inset text should contain correct contribution details")
+//      breakdownpage.verifyStandardPaymentInsetBlock(
+//        2,
+//        "6 April 2025 to 5 April 2026",
+//        "£1000",
+//        "20%",
+//        "£200"
+//      )
+//
+//      And("The validation body text should be correct")
+//      breakdownpage.paragraphBodyText(
+//        1
+//      ) shouldBe "If you think the amounts are wrong, you can call us on 0300 322 9665."
+//
+//      And("The user click the Continue link")
+//      breakdownpage.continue()
 
       And("The user navigates to the Bank details page")
       bankDetailsPage.checkJourneyUrl()
@@ -178,6 +178,7 @@ class MultipleAvailablePaymentJourneySpec extends BaseSpec {
         "We've received your bank details - Accept your low earner's pension payment - GOV.UK"
       )
     }
+
     Scenario(
       "Multiple Payments - Journey with 1 success and three failures"
     ) {
@@ -260,60 +261,60 @@ class MultipleAvailablePaymentJourneySpec extends BaseSpec {
       And("The user click Accept Payments button")
       dashboardPage.clickActionButton()
 
-      And("The user lands on the breakdown page")
-      //breakdownpage.checkJourneyUrl()
-
-      Then("The page heading should show correct amount")
-      //breakdownpage.pageHeadingText shouldBe "You're eligible for a total of £800"
-
-      And("The body text should be correct")
-      //breakdownpage.paragraphBodyText(
-        0
-      ) shouldBe "These payments are due to you because you did not get tax relief on some or all of your net pay pension contributions."
-
-      And("The first row inset text should contain correct contribution details")
-      //breakdownpage.verifyStandardPaymentInsetBlock(
-        0,
-        "6 April 2022 to 5 April 2023",
-        "£1000",
-        "20%",
-        "£200"
-      )
-
-      And("The second row inset text should contain correct contribution details")
-      //breakdownpage.verifyStandardPaymentInsetBlock(
-        1,
-        "6 April 2023 to 5 April 2024",
-        "£1000",
-        "20%",
-        "£200"
-      )
-
-      And("The third row inset text should contain correct contribution details")
-      //breakdownpage.verifyStandardPaymentInsetBlock(
-        2,
-        "6 April 2024 to 5 April 2025",
-        "£1000",
-        "20%",
-        "£200"
-      )
-
-      And("The fourth row inset text should contain correct contribution details")
-      //breakdownpage.verifyStandardPaymentInsetBlock(
-        3,
-        "6 April 2025 to 5 April 2026",
-        "£1000",
-        "20%",
-        "£200"
-      )
-
-      And("The validation body text should be correct")
-      //breakdownpage.paragraphBodyText(
-        1
-      ) shouldBe "If you think the amounts are wrong, you can call us on 0300 322 9665."
-
-      And("The user click the Continue link")
-      //breakdownpage.continue()
+//      And("The user lands on the breakdown page")
+//      breakdownpage.checkJourneyUrl()
+//
+//      Then("The page heading should show correct amount")
+//      breakdownpage.pageHeadingText shouldBe "You're eligible for a total of £800"
+//
+//      And("The body text should be correct")
+//      breakdownpage.paragraphBodyText(
+//        0
+//      ) shouldBe "These payments are due to you because you did not get tax relief on some or all of your net pay pension contributions."
+//
+//      And("The first row inset text should contain correct contribution details")
+//      breakdownpage.verifyStandardPaymentInsetBlock(
+//        0,
+//        "6 April 2022 to 5 April 2023",
+//        "£1000",
+//        "20%",
+//        "£200"
+//      )
+//
+//      And("The second row inset text should contain correct contribution details")
+//      breakdownpage.verifyStandardPaymentInsetBlock(
+//        1,
+//        "6 April 2023 to 5 April 2024",
+//        "£1000",
+//        "20%",
+//        "£200"
+//      )
+//
+//      And("The third row inset text should contain correct contribution details")
+//      breakdownpage.verifyStandardPaymentInsetBlock(
+//        2,
+//        "6 April 2024 to 5 April 2025",
+//        "£1000",
+//        "20%",
+//        "£200"
+//      )
+//
+//      And("The fourth row inset text should contain correct contribution details")
+//      breakdownpage.verifyStandardPaymentInsetBlock(
+//        3,
+//        "6 April 2025 to 5 April 2026",
+//        "£1000",
+//        "20%",
+//        "£200"
+//      )
+//
+//      And("The validation body text should be correct")
+//      breakdownpage.paragraphBodyText(
+//        1
+//      ) shouldBe "If you think the amounts are wrong, you can call us on 0300 322 9665."
+//
+//      And("The user click the Continue link")
+//      breakdownpage.continue()
 
       And("The user navigates to the Bank details page")
       bankDetailsPage.checkJourneyUrl()
@@ -406,6 +407,7 @@ class MultipleAvailablePaymentJourneySpec extends BaseSpec {
       And("the submission date and time should be displayed in the expected format")
       confirmationPage.verifySubmittedDateTimeFormat(confirmationPage.submittedText)
     }
+
     Scenario(
       "Multiple Payments - 500 - Problem with service on the Confirmation page & report page not working"
     ) {
@@ -447,14 +449,14 @@ class MultipleAvailablePaymentJourneySpec extends BaseSpec {
       And("The user click Accept Payments button")
       dashboardPage.clickActionButton()
 
-      And("The user lands on the breakdown page")
-      //breakdownpage.checkJourneyUrl()
-
-      Then("The page heading should show correct amount")
-      //breakdownpage.pageHeadingText shouldBe "You're eligible for a total of £800"
-
-      And("The user click the Continue link")
-      //breakdownpage.continue()
+//      And("The user lands on the breakdown page")
+//      breakdownpage.checkJourneyUrl()
+//
+//      Then("The page heading should show correct amount")
+//      breakdownpage.pageHeadingText shouldBe "You're eligible for a total of £800"
+//
+//      And("The user click the Continue link")
+//      breakdownpage.continue()
 
       And("The user navigates to the Bank details page")
       bankDetailsPage.checkJourneyUrl()

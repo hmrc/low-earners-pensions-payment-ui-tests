@@ -47,10 +47,10 @@ class ChangeBankDetailsJourneySpec extends BaseSpec {
     dashboardPage.clickActionButton()
 
     And("The user lands on the breakdown page")
-    //breakdownpage.checkJourneyUrl()
+    // breakdownpage.checkJourneyUrl()
 
     And("The user click the Continue link")
-    //breakdownpage.continue()
+    // breakdownpage.continue()
 
     And("The user navigates to the Bank details page")
     bankDetailsPage.checkJourneyUrl()

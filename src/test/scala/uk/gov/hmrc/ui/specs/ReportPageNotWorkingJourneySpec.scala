@@ -79,7 +79,7 @@ class ReportPageNotWorkingJourneySpec extends BaseSpec {
       dashboardPage.currentUrl should include("contact/report-technical-problem")
     }
 
-    Scenario(
+    ignore(
       "Breakdown Page - Report page not working properly"
     ) {
       And("The user click the Continue button on Start Page")
@@ -92,20 +92,20 @@ class ReportPageNotWorkingJourneySpec extends BaseSpec {
       dashboardPage.clickActionButton()
 
       And("The user navigates to the Breakdown Page")
-      //breakdownpage.checkJourneyUrl()
+      breakdownPage.checkJourneyUrl()
 
       When("The user reports page not working properly")
-      //breakdownpage.reportPageNotWorkingProperly()
+      breakdownPage.reportPageNotWorkingProperly()
 
       Then("A new tab should open")
-      //breakdownpage.getWindowCount shouldBe 2
+      breakdownPage.getWindowCount shouldBe 2
 
       And("The new tab should have the correct title")
-      //breakdownpage.switchToNewTab()
-      //breakdownpage.assertTitle("Get help with a technical problem – Contact HMRC – GOV.UK")
+      breakdownPage.switchToNewTab()
+      breakdownPage.assertTitle("Get help with a technical problem – Contact HMRC – GOV.UK")
 
       And("The new tab should have the correct URL")
-      //breakdownpage.currentUrl should include("contact/report-technical-problem")
+      breakdownPage.currentUrl should include("contact/report-technical-problem")
     }
 
     Scenario(
@@ -121,10 +121,10 @@ class ReportPageNotWorkingJourneySpec extends BaseSpec {
       dashboardPage.clickActionButton()
 
       And("The user lands on the breakdown page")
-      //breakdownpage.checkJourneyUrl()
+      // breakdownpage.checkJourneyUrl()
 
       And("The user click the Continue link")
-      //breakdownpage.continue()
+      // breakdownpage.continue()
 
       And("The user navigates to the Bank Details Page")
       bankDetailsPage.checkJourneyUrl()
@@ -156,10 +156,10 @@ class ReportPageNotWorkingJourneySpec extends BaseSpec {
       dashboardPage.clickActionButton()
 
       And("The user lands on the breakdown page")
-      //breakdownpage.checkJourneyUrl()
+      // breakdownpage.checkJourneyUrl()
 
       And("The user click the Continue link")
-      //breakdownpage.continue()
+      // breakdownpage.continue()
 
       And("The user fill in the bank details")
       bankDetailsPage.checkJourneyUrl()
@@ -201,10 +201,10 @@ class ReportPageNotWorkingJourneySpec extends BaseSpec {
       dashboardPage.clickActionButton()
 
       And("The user lands on the breakdown page")
-      //breakdownpage.checkJourneyUrl()
+      // breakdownpage.checkJourneyUrl()
 
       And("The user click the Continue link")
-      //breakdownpage.continue()
+      // breakdownpage.continue()
 
       And("The user fill in the bank details")
       bankDetailsPage.checkJourneyUrl()

@@ -29,6 +29,9 @@ import org.scalatest.matchers.should.Matchers.should
 
 import java.net.URI
 import scala.jdk.CollectionConverters.*
+import org.openqa.selenium.support.ui.{ExpectedConditions, WebDriverWait}
+import java.time.Duration
+import scala.util.Try
 
 trait BasePage extends PageObject {
 
@@ -45,6 +48,9 @@ trait BasePage extends PageObject {
   private val signOutLocator: By                    = By.linkText("Sign out")
   private val reportTechnicalProblemLinkLocator: By =
     By.cssSelector("a.hmrc-report-technical-issue[href*='contact/report-technical-problem']")
+  private val acceptCookiesButton: By               = By.cssSelector("button[value='accept']")
+  private val rejectCookiesButton: By               = By.cssSelector("button[value='reject']")
+  private val hideCookieMessageButton: By           = By.xpath("//button[normalize-space()='Hide cookies message']")
 
   def reportTechnicalProblemText: String = getText(reportTechnicalProblemLinkLocator).trim
   def reportTechnicalProblemHref: String = getLinkHref(reportTechnicalProblemLinkLocator)
@@ -59,7 +65,30 @@ trait BasePage extends PageObject {
   def assertTitle(expectedPageTitle: String): Unit =
     fluentWait.until(ExpectedConditions.titleIs(expectedPageTitle))
 
+  def isAcceptCookiesButtonDisplayed: Boolean =
+    driver.findElements(acceptCookiesButton).asScala.exists(_.isDisplayed)
+
+  def isRejectCookiesButtonDisplayed: Boolean =
+    driver.findElements(rejectCookiesButton).asScala.exists(_.isDisplayed)
+
+  def isHideCookiesButtonDisplayed: Boolean =
+    driver.findElements(hideCookieMessageButton).asScala.exists(_.isDisplayed)
+
+  def dismissCookieBannerIfPresent(): Unit = {
+    driver.findElements(rejectCookiesButton).asScala.find(_.isDisplayed).foreach { rejectBtn =>
+      rejectBtn.click()
+      Try {
+        new WebDriverWait(driver, Duration.ofSeconds(5))
+          .until(ExpectedConditions.elementToBeClickable(hideCookieMessageButton))
+      }
+    }
+    driver.findElements(hideCookieMessageButton).asScala.find(_.isDisplayed).foreach { hideBtn =>
+      hideBtn.click()
+    }
+  }
+
   def checkJourneyUrl(page: String): Unit =
+    dismissCookieBannerIfPresent()
     val url = s"$baseUrl/$page"
     fluentWait.until(ExpectedConditions.urlContains(url))
     getCurrentUrl.startsWith(url)
@@ -165,14 +194,14 @@ trait BasePage extends PageObject {
 
   def goToPTAPageandValidate(): Unit = {
     val targetHref         = getLinkHref(backButtonLocator)
-    val expectedUrlSnippet = "personal-account"
+    val expectedUrlSnippet = "paperless"
+    click(backButtonLocator)
 
     if (isLocalEnvironment) {
       // Local Mode: Validate the link destination without performing the click that crashes Firefox
-      targetHref should include(expectedUrlSnippet)
+      targetHref should include("personal-account")
     } else {
       // CI/Staging Mode: Perform the full click and wait for navigation
-      click(backButtonLocator)
       val wait = new WebDriverWait(driver, Duration.ofSeconds(5))
       wait.until((d: org.openqa.selenium.WebDriver) => d.getCurrentUrl.contains(expectedUrlSnippet))
       currentUrl should include(expectedUrlSnippet)

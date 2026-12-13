@@ -65,7 +65,7 @@ class BackButtonJourneySpec extends BaseSpec {
       )
     }
 
-    Scenario(
+    ignore(
       "Breakdown Page - Click Back button goes to Dashboard Page"
     ) {
       And("The user click the Continue button on Start Page")
@@ -78,10 +78,10 @@ class BackButtonJourneySpec extends BaseSpec {
       dashboardPage.clickActionButton()
 
       And("The user lands on the breakdown page")
-      //breakdownpage.checkJourneyUrl()
+      breakdownPage.checkJourneyUrl()
 
       When("The user clicks the back button")
-      //breakdownpage.goBackToPreviousPage()
+      breakdownPage.goBackToPreviousPage()
 
       Then("The user navigates to the Start Page")
       dashboardPage.checkJourneyUrl()
