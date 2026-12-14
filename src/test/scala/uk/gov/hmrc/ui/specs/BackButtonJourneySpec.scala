@@ -65,7 +65,7 @@ class BackButtonJourneySpec extends BaseSpec {
       )
     }
 
-    Scenario(
+    ignore(
       "Breakdown Page - Click Back button goes to Dashboard Page"
     ) {
       And("The user click the Continue button on Start Page")

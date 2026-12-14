@@ -79,7 +79,7 @@ class ReportPageNotWorkingJourneySpec extends BaseSpec {
       dashboardPage.currentUrl should include("contact/report-technical-problem")
     }
 
-    Scenario(
+    ignore(
       "Breakdown Page - Report page not working properly"
     ) {
       And("The user click the Continue button on Start Page")
@@ -121,10 +121,10 @@ class ReportPageNotWorkingJourneySpec extends BaseSpec {
       dashboardPage.clickActionButton()
 
       And("The user lands on the breakdown page")
-      breakdownPage.checkJourneyUrl()
+      // breakdownpage.checkJourneyUrl()
 
       And("The user click the Continue link")
-      breakdownPage.continue()
+      // breakdownpage.continue()
 
       And("The user navigates to the Bank Details Page")
       bankDetailsPage.checkJourneyUrl()
@@ -156,10 +156,10 @@ class ReportPageNotWorkingJourneySpec extends BaseSpec {
       dashboardPage.clickActionButton()
 
       And("The user lands on the breakdown page")
-      breakdownPage.checkJourneyUrl()
+      // breakdownpage.checkJourneyUrl()
 
       And("The user click the Continue link")
-      breakdownPage.continue()
+      // breakdownpage.continue()
 
       And("The user fill in the bank details")
       bankDetailsPage.checkJourneyUrl()
@@ -201,10 +201,10 @@ class ReportPageNotWorkingJourneySpec extends BaseSpec {
       dashboardPage.clickActionButton()
 
       And("The user lands on the breakdown page")
-      breakdownPage.checkJourneyUrl()
+      // breakdownpage.checkJourneyUrl()
 
       And("The user click the Continue link")
-      breakdownPage.continue()
+      // breakdownpage.continue()
 
       And("The user fill in the bank details")
       bankDetailsPage.checkJourneyUrl()

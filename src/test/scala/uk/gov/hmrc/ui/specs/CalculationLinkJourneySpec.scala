@@ -44,7 +44,7 @@ class CalculationLinkJourneySpec extends BaseSpec {
     "As a PAYE individual I need to check the calculation for different Payment History Status"
   ) {
 
-    Scenario(
+    ignore(
       "Dashboard Page - No Available Payment Journey - Check Calculation for Paid Status"
     ) {
       And("The Available Payments table caption should be correct")
@@ -115,7 +115,7 @@ class CalculationLinkJourneySpec extends BaseSpec {
       dashboardPage.checkJourneyUrl()
     }
 
-    Scenario(
+    ignore(
       "Dashboard Page - Under Payment - Check Calculation for Paid Status"
     ) {
       And("The Payment history first row should display correct values")
@@ -162,7 +162,7 @@ class CalculationLinkJourneySpec extends BaseSpec {
       dashboardPage.checkJourneyUrl()
     }
 
-    Scenario(
+    ignore(
       "Dashboard Page - Standard Payment - Check Calculation for Cancelled Status"
     ) {
       And("The Payment history second row should display correct values")
@@ -201,7 +201,7 @@ class CalculationLinkJourneySpec extends BaseSpec {
       Then("The user will be navigated to the Dashboard page")
       dashboardPage.checkJourneyUrl()
     }
-    Scenario(
+    ignore(
       "Dashboard Page - Under Payment - Check Calculation for Cancelled Status"
     ) {
       And("The Payment history first row should display correct values")

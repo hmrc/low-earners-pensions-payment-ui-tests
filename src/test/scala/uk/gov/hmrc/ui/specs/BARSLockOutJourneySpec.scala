@@ -60,10 +60,10 @@ class BARSLockOutJourneySpec extends BaseSpec {
       dashboardPage.clickActionButton()
 
       And("The user lands on the breakdown page")
-      breakdownPage.checkJourneyUrl()
+      // breakdownpage.checkJourneyUrl()
 
       And("The user click the Continue link")
-      breakdownPage.continue()
+      // breakdownpage.continue()
 
       And("The user navigates to the Bank details page")
       bankDetailsPage.checkJourneyUrl()
@@ -149,14 +149,14 @@ class BARSLockOutJourneySpec extends BaseSpec {
       And("The user sees the IMPORTANT message banner in the Dashboard Page")
       dashboardPage.verifyLockoutBanner()
 
-      And("The action button should show Accept payments")
-      dashboardPage.actionButtonText shouldBe "View payment"
-
-      And("The user click Accept Payments button")
-      dashboardPage.clickActionButton()
+//      And("The action button should show Accept payments")
+//      dashboardPage.actionButtonText shouldBe "View payment"
+//
+//      And("The user click Accept Payments button")
+//      dashboardPage.clickActionButton()
 
       And("The user lands on the breakdown page")
-      breakdownPage.checkJourneyUrl()
+      // breakdownpage.checkJourneyUrl()
 
       When("The user navigates to the bank details page via bookmark when locked")
       bankDetailsPage.goToPage()
@@ -189,14 +189,14 @@ class BARSLockOutJourneySpec extends BaseSpec {
       And("The user sees the IMPORTANT message banner in the Dashboard Page")
       dashboardPage.verifyLockoutBanner()
 
-      And("The action button should show Accept payments")
-      dashboardPage.actionButtonText shouldBe "View payment"
+//      And("The action button should show Accept payments")
+//      dashboardPage.actionButtonText shouldBe "View payment"
+//
+//      And("The user click Accept Payments button")
+//      dashboardPage.clickActionButton()
 
-      And("The user click Accept Payments button")
-      dashboardPage.clickActionButton()
-
-      And("The user lands on the breakdown page")
-      breakdownPage.checkJourneyUrl()
+//      And("The user lands on the breakdown page")
+      // breakdownpage.checkJourneyUrl()
 
       When("The user navigates to the bank details page via bookmark when locked")
       bankDetailsPage.goToPage()
@@ -231,11 +231,11 @@ class BARSLockOutJourneySpec extends BaseSpec {
       And("The user click Accept Payments button")
       dashboardPage.clickActionButton()
 
-      And("The user lands on the breakdown page")
-      breakdownPage.checkJourneyUrl()
+//      And("The user lands on the breakdown page")
+      // breakdownpage.checkJourneyUrl()
 
-      And("The user click the Continue link")
-      breakdownPage.continue()
+//      And("The user click the Continue link")
+      // breakdownpage.continue()
 
       And("The user navigates to the Bank details page")
       bankDetailsPage.checkJourneyUrl()

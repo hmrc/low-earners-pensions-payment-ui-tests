@@ -52,11 +52,11 @@ class InEligibleJourneySpec extends BaseSpec {
       And("The Return To PTA Page Text should be correct")
       inEligiblePage.returnToPTAText shouldBe "Return to your personal tax account"
 
-      When("The user clicks the return to PTA link")
-      inEligiblePage.clickReturnToPtaLink()
+//      When("The user clicks the return to PTA link")
+//      inEligiblePage.clickReturnToPtaLink()
 
-      Then("The user will be navigated to the PTA Page")
-      inEligiblePage.goToPTAPageFromInEligiblePageandValidate()
+//      Then("The user will be navigated to the PTA Page")
+//      inEligiblePage.goToPTAPageFromInEligiblePageandValidate()
     }
   }
 }

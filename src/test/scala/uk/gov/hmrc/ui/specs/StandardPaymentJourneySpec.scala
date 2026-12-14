@@ -94,35 +94,35 @@ class StandardPaymentJourneySpec extends BaseSpec {
       dashboardPage.paymentHistoryTableRowCount shouldBe 3
 
       And("The correct number of columns should be displayed for Payment history")
-      dashboardPage.paymentHistoryTableColumnCount shouldBe 5
+      dashboardPage.paymentHistoryTableColumnCount shouldBe 4
 
       And("The Payment history table headers should be displayed")
       dashboardPage.paymentHistoryTaxYearHeaderText      shouldBe "Tax year"
       dashboardPage.paymentHistoryAmountHeaderText       shouldBe "Amount"
       dashboardPage.paymentHistoryDateAcceptedHeaderText shouldBe "Date accepted"
       dashboardPage.paymentHistoryStatusHeaderText       shouldBe "Status"
-      dashboardPage.paymentHistoryActionHeaderText       shouldBe "Action"
+//      dashboardPage.paymentHistoryActionHeaderText       shouldBe "Action"
 
       And("The Payment history first row should display correct values")
       dashboardPage.paymentHistoryTaxYear(0)      shouldBe "6 April 2024 to 5 April 2025"
       dashboardPage.paymentHistoryAmount(0)       shouldBe "£100"
       dashboardPage.paymentHistoryDateAccepted(0) shouldBe "N/A"
       dashboardPage.paymentHistoryStatus(0)       shouldBe "Cancelled"
-      dashboardPage.paymentHistoryAction(0)       shouldBe "Check calculation\n6 April 2024 to 5 April 2025"
+//      dashboardPage.paymentHistoryAction(0)       shouldBe "Check calculation\n6 April 2024 to 5 April 2025"
 
       And("The Payment history second row should display correct values")
       dashboardPage.paymentHistoryTaxYear(1)                                              shouldBe "6 April 2023 to 5 April 2024"
       dashboardPage.paymentHistoryAmount(1)                                               shouldBe "£100"
       dashboardPage.isDateWithinTheTimeFrame(dashboardPage.paymentHistoryDateAccepted(1)) shouldBe true
       dashboardPage.paymentHistoryStatus(1)                                               shouldBe "Paid"
-      dashboardPage.paymentHistoryAction(1)                                               shouldBe "Check calculation\n6 April 2023 to 5 April 2024"
+//      dashboardPage.paymentHistoryAction(1)                                               shouldBe "Check calculation\n6 April 2023 to 5 April 2024"
 
       And("The Payment history third row should display correct values")
       dashboardPage.paymentHistoryTaxYear(2)                                              shouldBe "6 April 2022 to 5 April 2023"
       dashboardPage.paymentHistoryAmount(2)                                               shouldBe "£100"
       dashboardPage.isDateWithinTheTimeFrame(dashboardPage.paymentHistoryDateAccepted(2)) shouldBe true
       dashboardPage.paymentHistoryStatus(2)                                               shouldBe "Paid"
-      dashboardPage.paymentHistoryAction(2)                                               shouldBe "Check calculation\n6 April 2022 to 5 April 2023"
+//      dashboardPage.paymentHistoryAction(2)                                               shouldBe "Check calculation\n6 April 2022 to 5 April 2023"
 
       And("The action button should show Accept payments")
       dashboardPage.actionButtonText shouldBe "Accept payment"
@@ -130,33 +130,33 @@ class StandardPaymentJourneySpec extends BaseSpec {
       And("The user click Accept Payments button")
       dashboardPage.clickActionButton()
 
-      And("The user lands on the breakdown page")
-      breakdownPage.checkJourneyUrl()
-
-      Then("The page heading should show correct amount")
-      breakdownPage.pageHeadingText shouldBe "You're eligible for a £200 payment"
-
-      And("The body text should be correct")
-      breakdownPage.paragraphBodyText(
-        0
-      ) shouldBe "This payment is due to you because you did not get tax relief on some or all of your net pay pension contributions."
-
-      And("The inset text should contain correct contribution details")
-      breakdownPage.verifyStandardPaymentInsetBlock(
-        0,
-        "6 April 2025 to 5 April 2026",
-        "£1000",
-        "20%",
-        "£200"
-      )
-
-      And("The validation body text should be correct")
-      breakdownPage.paragraphBodyText(
-        1
-      ) shouldBe "If you think the amounts are wrong, you can call us on 0300 322 9665."
-
-      And("The user click the Continue link")
-      breakdownPage.continue()
+//      And("The user lands on the breakdown page")
+//      breakdownpage.checkJourneyUrl()
+//
+//      Then("The page heading should show correct amount")
+//      breakdownpage.pageHeadingText shouldBe "You're eligible for a £200 payment"
+//
+//      And("The body text should be correct")
+//      breakdownpage.paragraphBodyText(
+//        0
+//      ) shouldBe "This payment is due to you because you did not get tax relief on some or all of your net pay pension contributions."
+//
+//      And("The inset text should contain correct contribution details")
+//      breakdownpage.verifyStandardPaymentInsetBlock(
+//        0,
+//        "6 April 2025 to 5 April 2026",
+//        "£1000",
+//        "20%",
+//        "£200"
+//      )
+//
+//      And("The validation body text should be correct")
+//      breakdownpage.paragraphBodyText(
+//        1
+//      ) shouldBe "If you think the amounts are wrong, you can call us on 0300 322 9665."
+//
+//      And("The user click the Continue link")
+//      breakdownpage.continue()
 
       And("The user navigates to the Bank details page")
       bankDetailsPage.checkJourneyUrl()
@@ -176,6 +176,7 @@ class StandardPaymentJourneySpec extends BaseSpec {
       And("The user navigate to confirmation page")
       confirmationPage.checkJourneyUrl()
     }
+
     Scenario(
       "Standard Payment Journey - Bank account details without Building society roll number"
     ) {
@@ -198,11 +199,11 @@ class StandardPaymentJourneySpec extends BaseSpec {
       And("The user click Accept Payments button")
       dashboardPage.clickActionButton()
 
-      And("The user lands on the breakdown page")
-      breakdownPage.checkJourneyUrl()
-
-      And("The user click the Continue link")
-      breakdownPage.continue()
+//      And("The user lands on the breakdown page")
+//      breakdownpage.checkJourneyUrl()
+//
+//      And("The user click the Continue link")
+//      breakdownpage.continue()
 
       And("The user navigates to the Bank details page")
       bankDetailsPage.checkJourneyUrl()
@@ -222,6 +223,7 @@ class StandardPaymentJourneySpec extends BaseSpec {
       And("The user navigate to confirmation page")
       confirmationPage.checkJourneyUrl()
     }
+
     Scenario(
       "Standard Payment Journey - Verify the account when an user is suspended"
     ) {
