@@ -65,6 +65,14 @@ trait BasePage extends PageObject {
   def assertTitle(expectedPageTitle: String): Unit =
     fluentWait.until(ExpectedConditions.titleIs(expectedPageTitle))
 
+  def assertTitle(firstExpectedTitle: String, secondExpectedTitle: String): Unit =
+    fluentWait.until(
+      ExpectedConditions.or(
+        ExpectedConditions.titleIs(firstExpectedTitle),
+        ExpectedConditions.titleIs(secondExpectedTitle)
+      )
+    )
+
   def isAcceptCookiesButtonDisplayed: Boolean =
     driver.findElements(acceptCookiesButton).asScala.exists(_.isDisplayed)
 

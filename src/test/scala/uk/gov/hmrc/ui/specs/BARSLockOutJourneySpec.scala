@@ -38,7 +38,7 @@ class BARSLockOutJourneySpec extends BaseSpec {
     Scenario(
       "BARS Lock Out Journey - NINO Locks Out on submitting 3 invalid bank details"
     ) {
-      val generatedNino: String = auth.randomNino
+      val generatedNino: String = auth.randomNino()
 
       Given("The user enters the auth details")
       auth.goToAuthorityWizard()
@@ -211,10 +211,10 @@ class BARSLockOutJourneySpec extends BaseSpec {
     Scenario(
       "BARS Lock Out Journey - NINO do not Locks Out on submitting valid bank details on 3rd attempt"
     ) {
-      val generatedNino: String = auth.randomNino
+//      val generatedNino: String = auth.randomNino()
       Given("The user enters the auth details")
       auth.goToAuthorityWizard()
-      auth.loginUsingAuthorityWizardWithNino(generatedNino)
+      auth.loginUsingAuthorityWizardWithNino(auth.randomNino())
 
       And("The user navigates to the  Start Page")
       startPage.checkJourneyUrl()
