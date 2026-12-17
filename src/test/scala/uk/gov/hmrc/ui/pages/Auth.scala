@@ -42,31 +42,32 @@ object Auth extends BasePage {
     get(authUrl)
     fluentWait.until(ExpectedConditions.urlContains(authUrl))
 
-  def randomNino: String =
-    val digits = (10000 to 99999).toVector
-    val suffix = Seq("A", "B", "C", "D")
-    val number = digits(scala.util.Random.nextInt(digits.size))
-    val letter = suffix(scala.util.Random.nextInt(suffix.size))
-    s"AA1$number$letter"
+  def randomNino(prefix: String = "AA1"): String =
+    val validPrefix = prefix.take(3).padTo(3, 'A').toUpperCase
+    val digits      = (10000 to 99999).toVector
+    val suffix      = Seq("A", "B", "C", "D")
+    val number      = digits(scala.util.Random.nextInt(digits.size))
+    val letter      = suffix(scala.util.Random.nextInt(suffix.size))
+    s"$validPrefix$number$letter"
 
   def checkAuthUrl(): Unit =
     getCurrentUrl should startWith(authUrl)
 
   /*standard single payment journey*/
   def loginForStandardSinglePayment(): Unit =
-    loginForPaymentJourney("250", "AA123456D")
+    loginForPaymentJourney("250", randomNino())
 
   def loginForStandardSinglePaymentWithCL200(): Unit =
-    loginForPaymentJourney("200", "AA123456D")
+    loginForPaymentJourney("200", randomNino())
 
   def loginForStandardSinglePaymentWithRandomNino(): Unit = {
-    logger.info(s"Random NINO: $randomNino")
-    loginForPaymentJourney("250", randomNino)
+    logger.info(s"Random NINO: $randomNino()")
+    loginForPaymentJourney("250", randomNino())
   }
 
   /*under payment journey*/
   def loginForUnderpaymentOnly(): Unit =
-    loginForPaymentJourney("250", "AB899999A")
+    loginForPaymentJourney("250", randomNino("AB8"))
 
   /*Multiple Payment Journey*/
   def loginForMultiplePaymentJourney(nino: String): Unit =
@@ -74,16 +75,15 @@ object Auth extends BasePage {
 
   /*InEligible Account Journey*/
   def loginForInEligibleAccountJourney(): Unit =
-    loginForPaymentJourney("250", "ER404121D")
+    loginForPaymentJourney("250", randomNino("ER4"))
 
   def loginForSuspendedJourney(): Unit =
-    loginForPaymentJourney("250", "AA723456D")
+    loginForPaymentJourney("250", randomNino("AA7"))
 
-  def loginUsingAuthorityWizardWithNino(nino: String): Unit =
-    logger.info(s"Random NINO: $nino")
+  def loginUsingAuthorityWizardWithNino(nino: String = getRandomNino()): Unit =
     loginForPaymentJourney("250", nino)
 
-  def getRandomNino(): String = randomNino
+  def getRandomNino(prefix: String = "AA1"): String = randomNino(prefix)
 
   def loginForPaymentJourney(confidenceLevelValue: String, ninoValue: String): Unit = {
     getCurrentUrl should startWith(authUrl)
