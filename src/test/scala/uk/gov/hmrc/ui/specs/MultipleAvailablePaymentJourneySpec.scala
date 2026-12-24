@@ -177,6 +177,13 @@ class MultipleAvailablePaymentJourneySpec extends BaseSpec {
       confirmationPage.assertTitle(
         "We've received your bank details - Accept your low earner's pension payment - GOV.UK"
       )
+
+//      And("The Print this Page link exists")
+//      confirmationPage.printThisPageText shouldBe "Print this page"
+//      confirmationPage.printThisPageHref   should endWith("#")
+//
+//      Then("the print preview displays the multiple payments")
+//      confirmationPage.verifyMultiplePaymentPrintPreview()
     }
 
     Scenario(
@@ -389,6 +396,9 @@ class MultipleAvailablePaymentJourneySpec extends BaseSpec {
       And("The Print this Page link exists")
       confirmationPage.printThisPageText shouldBe "Print this page"
       confirmationPage.printThisPageHref   should endWith("#")
+
+//      Then("the print preview displays the multiple payments")
+//      confirmationPage.verifyMultiplePaymentPrintPreview()
 
       And("The View Your Payments link exists")
       confirmationPage.viewYourPaymentsText shouldBe "View your payments"

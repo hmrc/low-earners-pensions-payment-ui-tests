@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.ui.pages
 
-import org.openqa.selenium.By
+import org.openqa.selenium.{By, JavascriptExecutor}
 import org.scalatest.Assertion
 
 import scala.jdk.CollectionConverters.*
@@ -25,6 +25,15 @@ import java.time.format.{DateTimeFormatter, DateTimeParseException}
 import java.util.Locale
 import scala.util.matching.Regex
 import org.scalatest.Assertions.{fail, succeed}
+import org.scalatest.matchers.should.Matchers.*
+import org.openqa.selenium.devtools.DevTools
+import org.openqa.selenium.remote.Augmenter
+import org.apache.pdfbox.pdmodel.PDDocument
+import org.apache.pdfbox.text.PDFTextStripper
+import org.openqa.selenium.JavascriptExecutor
+import org.openqa.selenium.chromium.HasCdp
+
+import java.util.Base64
 
 object ConfirmationPage extends BasePage {
 
@@ -117,6 +126,150 @@ object ConfirmationPage extends BasePage {
       case other                                =>
         fail(s"Unexpected submitted text format: '$other'")
     }
+
+  def printPageText(): String = {
+    val augmented = new Augmenter().augment(driver)
+    val params    = Map[String, AnyRef](
+      "printBackground" -> java.lang.Boolean.TRUE
+    ).asJava
+
+    val result = augmented match {
+      case cdp: org.openqa.selenium.chromium.HasCdp =>
+        cdp.executeCdpCommand("Page.printToPDF", params)
+      case _                                        =>
+        throw new IllegalStateException("Driver does not support CDP Page.printToPDF")
+    }
+
+    val base64Pdf = result.get("data").toString
+    val pdfBytes  = Base64.getDecoder.decode(base64Pdf)
+
+    val doc = PDDocument.load(pdfBytes)
+    try
+      new PDFTextStripper().getText(doc)
+    finally
+      doc.close()
+  }
+
+  def normalisePrintText(rawText: String): String =
+    rawText
+      // Top-left print preview header timestamp (e.g. "23/12/2026, 19:18")
+      .replaceAll("""\d{2}/\d{2}/\d{4},\s+\d{2}:\d{2}""", "<PRINT_DATE>")
+      // Submitted date/time line (e.g. "Submitted on 23 December 2026 at 19:10")
+      .replaceAll(
+        """Submitted on \d{1,2}\s+\w+\s+\d{4}\s+at\s+\d{2}:\d{2}""",
+        "Submitted on <SUBMITTED_DATE>"
+      )
+      // Collapse extra whitespace / line breaks from PDF extraction
+      .replaceAll("""\s+""", " ")
+      .trim
+
+  def assertSinglePaymentPrintPreview(expectedAmount: String = "£200"): Unit = {
+    val actual = normalisePrintText(printPageText())
+
+    val expectedParts = Seq(
+      "We've received your bank details - Accept your low earner's pension payment - GOV.UK",
+      "GOV.UK",
+      "Accept your low earner's pension payment",
+      "We've received your bank details",
+      "We'll send this payment to the bank account you provided within 7 working days.",
+      "Tax year",
+      "Amount",
+      "6 April 2025 to 5 April 2026",
+      expectedAmount,
+      "Submitted on <SUBMITTED_DATE>",
+      "All content is available under the Open Government Licence v3.0, except where otherwise stated",
+      "© Crown copyright"
+    )
+
+    expectedParts.foreach { part =>
+      withClue(s"Missing expected print preview text: '$part'\nActual extracted text:\n$actual\n") {
+        actual should include(part)
+      }
+    }
+  }
+
+  def extractPdfText(pdfBytes: Array[Byte]): String = {
+    val doc = PDDocument.load(pdfBytes)
+    try
+      new PDFTextStripper().getText(doc)
+    finally
+      doc.close()
+  }
+
+  def openPrintPreviewAndCapturePdf(): Array[Byte] = {
+    driver
+      .asInstanceOf[JavascriptExecutor]
+      .executeScript("window.__printCalled = false; window.print = () => { window.__printCalled = true; };")
+
+    click(printThisPageLinkLocator)
+
+    fluentWait.until { _ =>
+      driver
+        .asInstanceOf[JavascriptExecutor]
+        .executeScript("return window.__printCalled === true;") == true
+    }
+
+    capturePrintPdfBytes() // CDP Page.printToPDF
+  }
+
+  def capturePrintPdfBytes(): Array[Byte] = {
+    val augmented = new Augmenter().augment(driver)
+    val params    = Map[String, AnyRef](
+      "printBackground"     -> java.lang.Boolean.TRUE,
+      "displayHeaderFooter" -> java.lang.Boolean.TRUE
+    ).asJava
+
+    val result = augmented match {
+      case cdp: HasCdp =>
+        cdp.executeCdpCommand("Page.printToPDF", params)
+      case _           =>
+        throw new IllegalStateException("Driver does not support CDP Page.printToPDF")
+    }
+
+    val base64Pdf = Option(result.get("data"))
+      .map(_.toString)
+      .getOrElse(throw new IllegalStateException("Page.printToPDF returned no PDF data"))
+
+    Base64.getDecoder.decode(base64Pdf)
+  }
+
+  def verifyMultiplePaymentPrintPreview(): Unit = {
+    val payments = Seq(
+      "6 April 2023 to 5 April 2024" -> "£200",
+      "6 April 2024 to 5 April 2025" -> "£200",
+      "6 April 2025 to 5 April 2026" -> "£200"
+    )
+
+    val pdfBytes = openPrintPreviewAndCapturePdf()
+    assertMultiPaymentPrintPreview(payments, pdfBytes)
+  }
+
+  def assertMultiPaymentPrintPreview(
+    payments: Seq[(String, String)],
+    pdfBytes: Array[Byte],
+    pageIndicator: String = "1/2"
+  ): Unit = {
+    val actual = normalisePrintText(extractPdfText(pdfBytes))
+
+    val expectedParts = Seq(
+      "We've received your bank details - Accept your low earner's pension payment - GOV.UK",
+      "GOV.UK",
+      "Accept your low earner's pension payment",
+      "We've received your bank details",
+      "The following payments were processed successfully. We'll send them separately to the bank account you provided within 7 working days.",
+      "Tax year",
+      "Amount",
+      "Submitted on <SUBMITTED_DATE>",
+      "https://www.staging.tax.service.gov.uk/accept-your-low-earners-pension-payment/bank-details-received",
+      pageIndicator
+    ) ++ payments.flatMap { case (taxYear, amount) => Seq(taxYear, amount) }
+
+    expectedParts.foreach { part =>
+      withClue(s"Missing expected print preview text: '$part'\nActual extracted text:\n$actual\n") {
+        actual should include(part)
+      }
+    }
+  }
 
   override def checkJourneyUrl(url: String = "bank-details-received"): Unit =
     super.checkJourneyUrl(url)
