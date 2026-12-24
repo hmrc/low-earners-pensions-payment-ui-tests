@@ -65,11 +65,12 @@ trait BasePage extends PageObject {
   def assertTitle(expectedPageTitle: String): Unit =
     fluentWait.until(ExpectedConditions.titleIs(expectedPageTitle))
 
-  def assertTitle(firstExpectedTitle: String, secondExpectedTitle: String): Unit =
+  def assertTitle(firstExpectedTitle: String, secondExpectedTitle: String, thirdExpectedTitle: String): Unit =
     fluentWait.until(
       ExpectedConditions.or(
         ExpectedConditions.titleIs(firstExpectedTitle),
-        ExpectedConditions.titleIs(secondExpectedTitle)
+        ExpectedConditions.titleIs(secondExpectedTitle),
+        ExpectedConditions.titleIs(thirdExpectedTitle)
       )
     )
 
