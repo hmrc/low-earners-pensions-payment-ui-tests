@@ -38,6 +38,12 @@ class MultipleAvailablePaymentJourneySpec extends BaseSpec {
       "Multiple Payments - Standard Journey"
     ) {
 
+      val availablePayments: Seq[(String, String, String)] = Seq(
+        ("6 April 2023 to 5 April 2024", "£200", "5 April 2028"),
+        ("6 April 2024 to 5 April 2025", "£200", "5 April 2029"),
+        ("6 April 2025 to 5 April 2026", "£200", "5 April 2030")
+      )
+
       Given("The user enters the auth details")
       auth.goToAuthorityWizard()
       auth.loginForMultiplePaymentJourney("AA923456D")
@@ -67,26 +73,14 @@ class MultipleAvailablePaymentJourneySpec extends BaseSpec {
       dashboardPage.availablePaymentsAvailableUntilHeaderText shouldBe "Available until"
       dashboardPage.availablePaymentsStatusHeaderText         shouldBe "Status"
 
-      And("The Available Payments first row should display correct values")
-      dashboardPage.availablePaymentsTaxYear(0)        shouldBe "6 April 2023 to 5 April 2024"
-      dashboardPage.availablePaymentsAmount(0)         shouldBe "£200"
-      dashboardPage.availablePaymentsAvailableUntil(0) shouldBe "5 April 2028"
-      dashboardPage.availablePaymentsStatus(0)         shouldBe "Available"
-      dashboardPage.availablePaymentsIsAvailable(0)    shouldBe true
-
-      And("The Available Payments second row should display correct values")
-      dashboardPage.availablePaymentsTaxYear(1)        shouldBe "6 April 2024 to 5 April 2025"
-      dashboardPage.availablePaymentsAmount(1)         shouldBe "£200"
-      dashboardPage.availablePaymentsAvailableUntil(1) shouldBe "5 April 2029"
-      dashboardPage.availablePaymentsStatus(1)         shouldBe "Available"
-      dashboardPage.availablePaymentsIsAvailable(1)    shouldBe true
-
-      And("The Available Payments third row should display correct values")
-      dashboardPage.availablePaymentsTaxYear(2)        shouldBe "6 April 2025 to 5 April 2026"
-      dashboardPage.availablePaymentsAmount(2)         shouldBe "£200"
-      dashboardPage.availablePaymentsAvailableUntil(2) shouldBe "5 April 2030"
-      dashboardPage.availablePaymentsStatus(2)         shouldBe "Available"
-      dashboardPage.availablePaymentsIsAvailable(2)    shouldBe true
+      And("The Available Payments row should display correct values")
+      availablePayments.zipWithIndex.foreach { case ((taxYear, amount, availableUntil), index) =>
+        dashboardPage.availablePaymentsTaxYear(index)        shouldBe taxYear
+        dashboardPage.availablePaymentsAmount(index)         shouldBe amount
+        dashboardPage.availablePaymentsAvailableUntil(index) shouldBe availableUntil
+        dashboardPage.availablePaymentsStatus(index)         shouldBe "Available"
+        dashboardPage.availablePaymentsIsAvailable(index)    shouldBe true
+      }
 
       And("The Available Payments total payments text should be correct")
       dashboardPage.availablePaymentsTotalPaymentsText shouldBe "You have a total of £600 in payments available to accept."
@@ -178,12 +172,12 @@ class MultipleAvailablePaymentJourneySpec extends BaseSpec {
         "We've received your bank details - Accept your low earner's pension payment - GOV.UK"
       )
 
-//      And("The Print this Page link exists")
-//      confirmationPage.printThisPageText shouldBe "Print this page"
-//      confirmationPage.printThisPageHref   should endWith("#")
-//
-//      Then("the print preview displays the multiple payments")
-//      confirmationPage.verifyMultiplePaymentPrintPreview()
+      And("The Print this Page link exists")
+      confirmationPage.printThisPageText shouldBe "Print this page"
+      confirmationPage.printThisPageHref   should endWith("#")
+
+      Then("the print preview displays the multiple payments")
+      confirmationPage.verifyMultiplePaymentPrintPreview(availablePayments)
     }
 
     Scenario(
@@ -396,9 +390,6 @@ class MultipleAvailablePaymentJourneySpec extends BaseSpec {
       And("The Print this Page link exists")
       confirmationPage.printThisPageText shouldBe "Print this page"
       confirmationPage.printThisPageHref   should endWith("#")
-
-//      Then("the print preview displays the multiple payments")
-//      confirmationPage.verifyMultiplePaymentPrintPreview()
 
       And("The View Your Payments link exists")
       confirmationPage.viewYourPaymentsText shouldBe "View your payments"

@@ -37,6 +37,24 @@ import java.util.Base64
 
 object ConfirmationPage extends BasePage {
 
+  val path = "bank-details-received"
+
+  private val pageTitle      = "We've received your bank details - Accept your low earner's pension payment - GOV.UK"
+  private val govUk          = "GOV.UK"
+  private val serviceName    = "Accept your low earner's pension payment"
+  private val heading        = "We've received your bank details"
+  private val tableHeaders   = Seq("Tax year", "Amount")
+  private val submittedLabel = "Submitted on <SUBMITTED_DATE>"
+  private val oglNotice      =
+    "All content is available under the Open Government Licence v3.0, except where otherwise stated"
+  private val crownCopyright = "© Crown copyright"
+
+  private val commonPrintParts: Seq[String] =
+    Seq(pageTitle, govUk, serviceName, heading) ++ tableHeaders
+
+  private val footerPrintParts: Seq[String] =
+    Seq(submittedLabel, oglNotice, crownCopyright)
+
   // Headers
   private val pageHeadingLocator: By       = By.cssSelector("main h1")
   private val failedHeadingLocator: By     = By.xpath("//h2[normalize-space(.)='Failed payments']")
@@ -163,31 +181,6 @@ object ConfirmationPage extends BasePage {
       .replaceAll("""\s+""", " ")
       .trim
 
-  def assertSinglePaymentPrintPreview(expectedAmount: String = "£200"): Unit = {
-    val actual = normalisePrintText(printPageText())
-
-    val expectedParts = Seq(
-      "We've received your bank details - Accept your low earner's pension payment - GOV.UK",
-      "GOV.UK",
-      "Accept your low earner's pension payment",
-      "We've received your bank details",
-      "We'll send this payment to the bank account you provided within 7 working days.",
-      "Tax year",
-      "Amount",
-      "6 April 2025 to 5 April 2026",
-      expectedAmount,
-      "Submitted on <SUBMITTED_DATE>",
-      "All content is available under the Open Government Licence v3.0, except where otherwise stated",
-      "© Crown copyright"
-    )
-
-    expectedParts.foreach { part =>
-      withClue(s"Missing expected print preview text: '$part'\nActual extracted text:\n$actual\n") {
-        actual should include(part)
-      }
-    }
-  }
-
   def extractPdfText(pdfBytes: Array[Byte]): String = {
     val doc = PDDocument.load(pdfBytes)
     try
@@ -233,41 +226,56 @@ object ConfirmationPage extends BasePage {
     Base64.getDecoder.decode(base64Pdf)
   }
 
-  def verifyMultiplePaymentPrintPreview(): Unit = {
-    val payments = Seq(
-      "6 April 2023 to 5 April 2024" -> "£200",
-      "6 April 2024 to 5 April 2025" -> "£200",
-      "6 April 2025 to 5 April 2026" -> "£200"
-    )
+  def verifySinglePaymentPrintPreview(
+    payments: Seq[(String, String, String)]
+  ): Unit = {
+    val paymentParts: Seq[String] = payments.flatMap { case (taxYear, amount, _) =>
+      Seq(taxYear, amount)
+    }
+    val url                       = s"${baseUrl.stripSuffix("/")}/${path.stripPrefix("/")}"
 
-    val pdfBytes = openPrintPreviewAndCapturePdf()
-    assertMultiPaymentPrintPreview(payments, pdfBytes)
+    val expectedParts =
+      commonPrintParts ++
+        Seq(
+          s"We'll send this payment to the bank account you provided within 7 working days."
+        ) ++
+        paymentParts ++
+        Seq(url, "1/1") ++
+        footerPrintParts
+    assertPrintPreview(expectedParts)
   }
 
-  def assertMultiPaymentPrintPreview(
-    payments: Seq[(String, String)],
-    pdfBytes: Array[Byte],
-    pageIndicator: String = "1/2"
+  def verifyMultiplePaymentPrintPreview(
+    payments: Seq[(String, String, String)]
   ): Unit = {
-    val actual = normalisePrintText(extractPdfText(pdfBytes))
+    val paymentParts: Seq[String] = payments.flatMap { case (taxYear, amount, _) =>
+      Seq(taxYear, amount)
+    }
+    val url                       = s"${baseUrl.stripSuffix("/")}/${path.stripPrefix("/")}"
 
-    val expectedParts = Seq(
-      "We've received your bank details - Accept your low earner's pension payment - GOV.UK",
-      "GOV.UK",
-      "Accept your low earner's pension payment",
-      "We've received your bank details",
-      "The following payments were processed successfully. We'll send them separately to the bank account you provided within 7 working days.",
-      "Tax year",
-      "Amount",
-      "Submitted on <SUBMITTED_DATE>",
-      "https://www.staging.tax.service.gov.uk/accept-your-low-earners-pension-payment/bank-details-received",
-      pageIndicator
-    ) ++ payments.flatMap { case (taxYear, amount) => Seq(taxYear, amount) }
+    val expectedParts: Seq[String] =
+      commonPrintParts ++
+        Seq(
+          "The following payments were processed successfully. We'll send them separately to the bank account you provided within 7 working days."
+        ) ++
+        paymentParts ++
+        Seq(url, "1/2") ++
+        footerPrintParts
 
-    expectedParts.foreach { part =>
-      withClue(s"Missing expected print preview text: '$part'\nActual extracted text:\n$actual\n") {
-        actual should include(part)
-      }
+    assertPrintPreview(expectedParts)
+  }
+
+  private def assertPrintPreview(expectedParts: Seq[String]): Unit = {
+    val pdfBytes   = openPrintPreviewAndCapturePdf()
+    val actualText = normalisePrintText(extractPdfText(pdfBytes))
+
+    val missing = expectedParts.filterNot(actualText.contains)
+
+    if (missing.nonEmpty) {
+      val details = missing.map(part => s"  - $part").mkString("\n")
+      fail(
+        s"Print preview assertion failed (${missing.size} missing):\n$details\nActual extracted text:\n$actualText"
+      )
     }
   }
 

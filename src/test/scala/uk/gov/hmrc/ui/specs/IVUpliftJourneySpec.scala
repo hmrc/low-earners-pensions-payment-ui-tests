@@ -38,7 +38,8 @@ class IVUpliftJourneySpec extends BaseSpec {
       Then("The user should be on Identity Verification Stub Page")
       ivStub.assertTitle(
         "We need you to confirm your identity - Confirm your identity - GOV.UK",
-        "We need to check your identity - Confirm your identity - GOV.UK"
+        "We need to check your identity - Confirm your identity - GOV.UK",
+        "Identity Verification - Stubbed Journey configuration"
       )
 
 //      And("When the User select Success Radio button he is navigated to Start Page")
@@ -56,7 +57,8 @@ class IVUpliftJourneySpec extends BaseSpec {
       Then("The user should be on Identity Verification Stub Page")
       ivStub.assertTitle(
         "We need you to confirm your identity - Confirm your identity - GOV.UK",
-        "We need to check your identity - Confirm your identity - GOV.UK"
+        "We need to check your identity - Confirm your identity - GOV.UK",
+        "Identity Verification - Stubbed Journey configuration"
       )
 
       And("When the User select Failed IV Radio button he is navigated to Error Page")
