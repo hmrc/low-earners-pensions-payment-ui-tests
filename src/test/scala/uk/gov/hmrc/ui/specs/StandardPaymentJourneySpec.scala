@@ -35,6 +35,9 @@ class StandardPaymentJourneySpec extends BaseSpec {
     Scenario(
       "Standard Payment Journey - Bank account details with Building society roll number"
     ) {
+      val availablePayments: Seq[(String, String, String)] = Seq(
+        ("6 April 2025 to 5 April 2026", "£200", "5 April 2030")
+      )
 
       Given("The user enters the auth details")
       auth.goToAuthorityWizard()
@@ -65,12 +68,14 @@ class StandardPaymentJourneySpec extends BaseSpec {
       dashboardPage.availablePaymentsAvailableUntilHeaderText shouldBe "Available until"
       dashboardPage.availablePaymentsStatusHeaderText         shouldBe "Status"
 
-      And("The Available Payments first row should display correct values")
-      dashboardPage.availablePaymentsTaxYear(0)        shouldBe "6 April 2025 to 5 April 2026"
-      dashboardPage.availablePaymentsAmount(0)         shouldBe "£200"
-      dashboardPage.availablePaymentsAvailableUntil(0) shouldBe "5 April 2030"
-      dashboardPage.availablePaymentsStatus(0)         shouldBe "Available"
-      dashboardPage.availablePaymentsIsAvailable(0)    shouldBe true
+      And("The Available Payments row should display correct values")
+      availablePayments.zipWithIndex.foreach { case ((taxYear, amount, availableUntil), index) =>
+        dashboardPage.availablePaymentsTaxYear(index)        shouldBe taxYear
+        dashboardPage.availablePaymentsAmount(index)         shouldBe amount
+        dashboardPage.availablePaymentsAvailableUntil(index) shouldBe availableUntil
+        dashboardPage.availablePaymentsStatus(index)         shouldBe "Available"
+        dashboardPage.availablePaymentsIsAvailable(index)    shouldBe true
+      }
 
       And("The Available Payments total payments text should be correct")
       dashboardPage.availablePaymentsTotalPaymentsText shouldBe "You have a payment of £200 available to accept."
@@ -175,6 +180,18 @@ class StandardPaymentJourneySpec extends BaseSpec {
 
       And("The user navigate to confirmation page")
       confirmationPage.checkJourneyUrl()
+
+      And("The Confirmation page should have the correct title")
+      confirmationPage.assertTitle(
+        "We've received your bank details - Accept your low earner's pension payment - GOV.UK"
+      )
+
+      And("The Print this Page link exists")
+      confirmationPage.printThisPageText shouldBe "Print this page"
+      confirmationPage.printThisPageHref   should endWith("#")
+
+      Then("the print preview displays the multiple payments")
+      confirmationPage.verifySinglePaymentPrintPreview(availablePayments)
     }
 
     Scenario(

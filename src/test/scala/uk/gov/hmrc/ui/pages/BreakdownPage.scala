@@ -23,7 +23,8 @@ import org.scalatest.matchers.should.Matchers.*
 
 object BreakdownPage extends BasePage {
 
-  val path = "payment-breakdown"
+  val path            = "payment-breakdown"
+  val fullUrl: String = s"$servicePath/$path"
 
   // Page heading
   private val pageHeadingLocator: By =

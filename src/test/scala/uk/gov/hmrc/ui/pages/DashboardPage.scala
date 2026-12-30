@@ -61,14 +61,17 @@ object DashboardPage extends BasePage {
 
   private final val MaxAllowedDaysDifference: Int = 10
 
-  private val bannerTitleLocator: By = By.id("govuk-notification-banner-title")
-  private val logger                 = LoggerFactory.getLogger(getClass.getName)
+  private val bannerTitleLocator: By  = By.id("govuk-notification-banner-title")
+  private val logger                  = LoggerFactory.getLogger(getClass.getName)
+  private val acceptButtonLocator: By = By.cssSelector("#continue-button")
 
-  private val breakdownPathUrl: String = s"$servicePath/${BreakdownPage.path}"
-  private val acceptButtonLocator: By  = By.cssSelector("#continue-button")
+  private def checkCalculationLinkLocator1(paymentId: String): By =
+    By.cssSelector(s"a[href*='${BreakdownPage.fullUrl}?id=$paymentId']")
 
-  private def checkCalculationLinkLocator(paymentId: String): By =
-    By.cssSelector(s"a[href*='$breakdownPathUrl?id=$paymentId']")
+  private def checkCalculationLinkLocator(paymentId: String): By = {
+    val target = s"${baseUrl.stripSuffix("/")}/${BreakdownPage.path.stripPrefix("/")}"
+    By.cssSelector(s"a[href*='$target?id=$paymentId']")
+  }
 
   def actionButtonText: String = getText(acceptButtonLocator)
 
